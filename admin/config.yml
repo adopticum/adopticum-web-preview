@@ -1,0 +1,2666 @@
+{
+  "backend": {
+    "name": "github",
+    "repo": "adopticum/adopticum-web",
+    "branch": "main"
+  },
+  "publish_mode": {
+    "type": "editorial_workflow",
+    "direct_publish": true,
+    "allow_incomplete_drafts": true
+  },
+  "site_url": "https://preview.adopticum.net",
+  "media_folder": "/src/assets/bilder",
+  "public_folder": "/src/assets/bilder",
+  "output": {
+    "omit_empty_optional_fields": true
+  },
+  "slug": {
+    "encoding": "ascii",
+    "clean_accents": true,
+    "sanitize_replacement": "-"
+  },
+  "i18n": {
+    "structure": "multiple_folders",
+    "locales": [
+      "sv",
+      "en"
+    ],
+    "default_locale": "sv",
+    "initial_locales": "default",
+    "canonical_slug": {
+      "key": "translationKey",
+      "value": "{{slug}}"
+    }
+  },
+  "collections": [
+    {
+      "name": "nyheter",
+      "label": "Nyheter",
+      "icon": "newspaper",
+      "label_singular": "Nyhet",
+      "folder": "src/content/nyheter",
+      "extension": "md",
+      "format": "frontmatter",
+      "create": true,
+      "i18n": true,
+      "identifier_field": "title",
+      "slug": "{{title | localize}}",
+      "summary": "{{title}}",
+      "fields": [
+        {
+          "name": "lang",
+          "label": "Språk",
+          "widget": "hidden",
+          "default": "{{locale}}",
+          "i18n": true
+        },
+        {
+          "name": "title",
+          "label": "Titel",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "date",
+          "label": "Datum",
+          "widget": "datetime",
+          "time_format": false,
+          "format": "YYYY-MM-DD",
+          "picker_utc": true,
+          "i18n": "duplicate"
+        },
+        {
+          "name": "summary",
+          "label": "Sammanfattning",
+          "widget": "text",
+          "i18n": true,
+          "hint": "Två till tre meningar som svarar på besökarens fråga. Visas först på sidan och i sökresultat."
+        },
+        {
+          "name": "category",
+          "label": "Kategori",
+          "widget": "relation",
+          "collection": "_singletons",
+          "file": "listor",
+          "value_field": "newsCategories.*.key",
+          "display_fields": [
+            "newsCategories.*.sv"
+          ],
+          "search_fields": [
+            "newsCategories.*.sv"
+          ],
+          "i18n": "duplicate",
+          "hint": "Saknas värdet? Lägg till det under Kategorier och taggar."
+        },
+        {
+          "name": "tags",
+          "label": "Taggar",
+          "widget": "relation",
+          "collection": "_singletons",
+          "file": "listor",
+          "value_field": "newsTags.*.key",
+          "display_fields": [
+            "newsTags.*.sv"
+          ],
+          "search_fields": [
+            "newsTags.*.sv"
+          ],
+          "i18n": "duplicate",
+          "hint": "Saknas värdet? Lägg till det under Kategorier och taggar.",
+          "multiple": true,
+          "required": false
+        },
+        {
+          "name": "image",
+          "label": "Bild",
+          "widget": "object",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "src",
+              "label": "Bildfil",
+              "widget": "image",
+              "i18n": "duplicate"
+            },
+            {
+              "name": "alt",
+              "label": "Alt-text",
+              "widget": "string",
+              "i18n": true,
+              "hint": "Beskriv vad bilden visar för den som inte ser den. Obligatorisk."
+            }
+          ]
+        },
+        {
+          "name": "project",
+          "label": "Relaterat projekt",
+          "widget": "relation",
+          "collection": "projekt",
+          "value_field": "sv/{{slug}}",
+          "display_fields": [
+            "name"
+          ],
+          "search_fields": [
+            "name"
+          ],
+          "required": false,
+          "i18n": "duplicate"
+        },
+        {
+          "name": "contact",
+          "label": "Kontaktperson",
+          "widget": "relation",
+          "collection": "personer",
+          "value_field": "sv/{{slug}}",
+          "display_fields": [
+            "name"
+          ],
+          "search_fields": [
+            "name"
+          ],
+          "required": false,
+          "i18n": "duplicate"
+        },
+        {
+          "name": "body",
+          "label": "Brödtext",
+          "widget": "markdown",
+          "required": false,
+          "i18n": true
+        },
+        {
+          "name": "example",
+          "label": "Exempelinnehåll",
+          "widget": "boolean",
+          "default": false,
+          "required": false,
+          "i18n": "duplicate",
+          "hint": "Markerar innehållet som exempel. Ska bort före lansering."
+        }
+      ]
+    },
+    {
+      "name": "sidor",
+      "label": "Sidor",
+      "icon": "description",
+      "label_singular": "Sida",
+      "folder": "src/content/sidor",
+      "extension": "md",
+      "format": "frontmatter",
+      "create": true,
+      "i18n": true,
+      "identifier_field": "title",
+      "slug": "{{title | localize}}",
+      "summary": "{{title}}",
+      "fields": [
+        {
+          "name": "lang",
+          "label": "Språk",
+          "widget": "hidden",
+          "default": "{{locale}}",
+          "i18n": true
+        },
+        {
+          "name": "title",
+          "label": "Titel",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "summary",
+          "label": "Sammanfattning",
+          "widget": "text",
+          "i18n": true,
+          "hint": "Två till tre meningar som svarar på besökarens fråga. Visas först på sidan och i sökresultat."
+        },
+        {
+          "name": "image",
+          "label": "Bild",
+          "widget": "object",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "src",
+              "label": "Bildfil",
+              "widget": "image",
+              "i18n": "duplicate"
+            },
+            {
+              "name": "alt",
+              "label": "Alt-text",
+              "widget": "string",
+              "i18n": true,
+              "hint": "Beskriv vad bilden visar för den som inte ser den. Obligatorisk."
+            }
+          ]
+        },
+        {
+          "name": "updated",
+          "label": "Uppdaterad",
+          "widget": "datetime",
+          "time_format": false,
+          "format": "YYYY-MM-DD",
+          "picker_utc": true,
+          "i18n": "duplicate",
+          "required": false
+        },
+        {
+          "name": "layout",
+          "label": "Mall",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Standard",
+              "value": "standard"
+            },
+            {
+              "label": "Kontakt (visar kontaktpersoner)",
+              "value": "kontakt"
+            }
+          ],
+          "default": "standard",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "form",
+          "label": "Formulär",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Företag",
+              "value": "foretag"
+            },
+            {
+              "label": "Studenter och jobb",
+              "value": "student"
+            }
+          ],
+          "required": false,
+          "i18n": "duplicate"
+        },
+        {
+          "name": "subpages",
+          "label": "Undersidor",
+          "widget": "relation",
+          "collection": "sidor",
+          "value_field": "sv/{{slug}}",
+          "display_fields": [
+            "title"
+          ],
+          "search_fields": [
+            "title"
+          ],
+          "required": false,
+          "i18n": false,
+          "multiple": true,
+          "hint": "Sidor som visas som kort under texten, i den ordning du väljer dem. En undersida kan inte ha egna undersidor, och en sida kan bara ligga under en sida. Adressen ändras inte. Gäller båda språken: på engelska visas de undersidor som har engelsk version."
+        },
+        {
+          "name": "body",
+          "label": "Brödtext",
+          "widget": "markdown",
+          "required": false,
+          "i18n": true
+        },
+        {
+          "name": "example",
+          "label": "Exempelinnehåll",
+          "widget": "boolean",
+          "default": false,
+          "required": false,
+          "i18n": "duplicate",
+          "hint": "Markerar innehållet som exempel. Ska bort före lansering."
+        }
+      ]
+    },
+    {
+      "divider": true
+    },
+    {
+      "name": "tjanster",
+      "label": "Lösningar",
+      "icon": "handyman",
+      "label_singular": "Lösning",
+      "folder": "src/content/tjanster",
+      "extension": "md",
+      "format": "frontmatter",
+      "create": true,
+      "i18n": true,
+      "identifier_field": "title",
+      "slug": "{{title | localize}}",
+      "summary": "{{title}}",
+      "fields": [
+        {
+          "name": "lang",
+          "label": "Språk",
+          "widget": "hidden",
+          "default": "{{locale}}",
+          "i18n": true
+        },
+        {
+          "name": "title",
+          "label": "Titel",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "summary",
+          "label": "Sammanfattning",
+          "widget": "text",
+          "i18n": true,
+          "hint": "Två till tre meningar som svarar på besökarens fråga. Visas först på sidan och i sökresultat."
+        },
+        {
+          "name": "audience",
+          "label": "För vem",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Företag",
+              "value": "foretag"
+            },
+            {
+              "label": "Projekt",
+              "value": "projekt"
+            },
+            {
+              "label": "Företag och projekt",
+              "value": "bada"
+            }
+          ],
+          "i18n": "duplicate"
+        },
+        {
+          "name": "terms",
+          "label": "Pris eller villkor",
+          "widget": "text",
+          "i18n": true,
+          "required": false
+        },
+        {
+          "name": "relatedCases",
+          "label": "Relaterade case",
+          "widget": "relation",
+          "collection": "case",
+          "value_field": "sv/{{slug}}",
+          "display_fields": [
+            "title"
+          ],
+          "search_fields": [
+            "title"
+          ],
+          "required": false,
+          "i18n": "duplicate",
+          "multiple": true
+        },
+        {
+          "name": "contact",
+          "label": "Kontaktperson",
+          "widget": "relation",
+          "collection": "personer",
+          "value_field": "sv/{{slug}}",
+          "display_fields": [
+            "name"
+          ],
+          "search_fields": [
+            "name"
+          ],
+          "required": false,
+          "i18n": "duplicate"
+        },
+        {
+          "name": "body",
+          "label": "Brödtext",
+          "widget": "markdown",
+          "required": false,
+          "i18n": true
+        },
+        {
+          "name": "example",
+          "label": "Exempelinnehåll",
+          "widget": "boolean",
+          "default": false,
+          "required": false,
+          "i18n": "duplicate",
+          "hint": "Markerar innehållet som exempel. Ska bort före lansering."
+        }
+      ]
+    },
+    {
+      "name": "case",
+      "label": "Case",
+      "icon": "work",
+      "label_singular": "Case",
+      "folder": "src/content/case",
+      "extension": "md",
+      "format": "frontmatter",
+      "create": true,
+      "i18n": true,
+      "identifier_field": "title",
+      "slug": "{{title | localize}}",
+      "summary": "{{title}}",
+      "fields": [
+        {
+          "name": "lang",
+          "label": "Språk",
+          "widget": "hidden",
+          "default": "{{locale}}",
+          "i18n": true
+        },
+        {
+          "name": "title",
+          "label": "Titel",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "summary",
+          "label": "Sammanfattning",
+          "widget": "text",
+          "i18n": true,
+          "hint": "Två till tre meningar som svarar på besökarens fråga. Visas först på sidan och i sökresultat."
+        },
+        {
+          "name": "problem",
+          "label": "Problem",
+          "widget": "text",
+          "i18n": true
+        },
+        {
+          "name": "solution",
+          "label": "Lösning",
+          "widget": "text",
+          "i18n": true
+        },
+        {
+          "name": "result",
+          "label": "Resultat",
+          "widget": "text",
+          "i18n": true
+        },
+        {
+          "name": "industry",
+          "label": "Bransch",
+          "widget": "relation",
+          "collection": "_singletons",
+          "file": "listor",
+          "value_field": "industries.*.key",
+          "display_fields": [
+            "industries.*.sv"
+          ],
+          "search_fields": [
+            "industries.*.sv"
+          ],
+          "i18n": "duplicate",
+          "hint": "Saknas värdet? Lägg till det under Kategorier och taggar."
+        },
+        {
+          "name": "technology",
+          "label": "Teknik",
+          "widget": "relation",
+          "collection": "_singletons",
+          "file": "listor",
+          "value_field": "technologies.*.key",
+          "display_fields": [
+            "technologies.*.sv"
+          ],
+          "search_fields": [
+            "technologies.*.sv"
+          ],
+          "i18n": "duplicate",
+          "hint": "Saknas värdet? Lägg till det under Kategorier och taggar.",
+          "multiple": true,
+          "min": 1
+        },
+        {
+          "name": "companyName",
+          "label": "Företag",
+          "widget": "string",
+          "i18n": "duplicate",
+          "hint": "Bara om företaget har godkänt att namnges.",
+          "required": false
+        },
+        {
+          "name": "companyNameApproved",
+          "label": "Företaget har godkänt att namnges",
+          "widget": "boolean",
+          "default": false,
+          "required": false,
+          "i18n": "duplicate"
+        },
+        {
+          "name": "quote",
+          "label": "Citat",
+          "widget": "object",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "text",
+              "label": "Citat",
+              "widget": "text",
+              "i18n": true
+            },
+            {
+              "name": "by",
+              "label": "Vem",
+              "widget": "string",
+              "i18n": true
+            }
+          ]
+        },
+        {
+          "name": "image",
+          "label": "Bild",
+          "widget": "object",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "src",
+              "label": "Bildfil",
+              "widget": "image",
+              "i18n": "duplicate"
+            },
+            {
+              "name": "alt",
+              "label": "Alt-text",
+              "widget": "string",
+              "i18n": true,
+              "hint": "Beskriv vad bilden visar för den som inte ser den. Obligatorisk."
+            }
+          ]
+        },
+        {
+          "name": "project",
+          "label": "Relaterat projekt",
+          "widget": "relation",
+          "collection": "projekt",
+          "value_field": "sv/{{slug}}",
+          "display_fields": [
+            "name"
+          ],
+          "search_fields": [
+            "name"
+          ],
+          "required": false,
+          "i18n": "duplicate"
+        },
+        {
+          "name": "body",
+          "label": "Brödtext",
+          "widget": "markdown",
+          "required": false,
+          "i18n": true
+        },
+        {
+          "name": "example",
+          "label": "Exempelinnehåll",
+          "widget": "boolean",
+          "default": false,
+          "required": false,
+          "i18n": "duplicate",
+          "hint": "Markerar innehållet som exempel. Ska bort före lansering."
+        }
+      ]
+    },
+    {
+      "name": "projekt",
+      "label": "Projekt",
+      "icon": "account_tree",
+      "label_singular": "Projekt",
+      "folder": "src/content/projekt",
+      "extension": "md",
+      "format": "frontmatter",
+      "create": true,
+      "i18n": true,
+      "identifier_field": "name",
+      "slug": "{{name | localize}}",
+      "summary": "{{name}}",
+      "fields": [
+        {
+          "name": "lang",
+          "label": "Språk",
+          "widget": "hidden",
+          "default": "{{locale}}",
+          "i18n": true
+        },
+        {
+          "name": "name",
+          "label": "Namn",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "summary",
+          "label": "Sammanfattning",
+          "widget": "text",
+          "i18n": true,
+          "hint": "Två till tre meningar som svarar på besökarens fråga. Visas först på sidan och i sökresultat."
+        },
+        {
+          "name": "funders",
+          "label": "Finansiär",
+          "widget": "list",
+          "min": 1,
+          "i18n": true,
+          "hint": "En finansiär per rad."
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Pågående",
+              "value": "pagaende"
+            },
+            {
+              "label": "Avslutat",
+              "value": "avslutat"
+            }
+          ],
+          "i18n": "duplicate"
+        },
+        {
+          "name": "start",
+          "label": "Start",
+          "widget": "datetime",
+          "time_format": false,
+          "format": "YYYY-MM-DD",
+          "picker_utc": true,
+          "i18n": "duplicate",
+          "required": false
+        },
+        {
+          "name": "end",
+          "label": "Slut",
+          "widget": "datetime",
+          "time_format": false,
+          "format": "YYYY-MM-DD",
+          "picker_utc": true,
+          "i18n": "duplicate",
+          "required": false
+        },
+        {
+          "name": "logos",
+          "label": "Logotyper",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "src",
+              "label": "Bildfil",
+              "widget": "image",
+              "i18n": "duplicate"
+            },
+            {
+              "name": "alt",
+              "label": "Alt-text",
+              "widget": "string",
+              "i18n": true,
+              "hint": "Beskriv vad bilden visar för den som inte ser den. Obligatorisk."
+            }
+          ]
+        },
+        {
+          "name": "links",
+          "label": "Länkar",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "label",
+              "label": "Länktext",
+              "widget": "string",
+              "i18n": true
+            },
+            {
+              "name": "url",
+              "label": "Adress",
+              "widget": "string",
+              "i18n": "duplicate",
+              "pattern": [
+                "^https?://",
+                "Börja med https://"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "publications",
+          "label": "Publikationer",
+          "widget": "relation",
+          "collection": "publikationer",
+          "value_field": "{{slug}}",
+          "display_fields": [
+            "title"
+          ],
+          "search_fields": [
+            "title"
+          ],
+          "required": false,
+          "i18n": "duplicate",
+          "multiple": true
+        },
+        {
+          "name": "contact",
+          "label": "Kontaktperson",
+          "widget": "relation",
+          "collection": "personer",
+          "value_field": "sv/{{slug}}",
+          "display_fields": [
+            "name"
+          ],
+          "search_fields": [
+            "name"
+          ],
+          "required": false,
+          "i18n": "duplicate"
+        },
+        {
+          "name": "body",
+          "label": "Brödtext",
+          "widget": "markdown",
+          "required": false,
+          "i18n": true
+        },
+        {
+          "name": "example",
+          "label": "Exempelinnehåll",
+          "widget": "boolean",
+          "default": false,
+          "required": false,
+          "i18n": "duplicate",
+          "hint": "Markerar innehållet som exempel. Ska bort före lansering."
+        }
+      ]
+    },
+    {
+      "name": "sensorer",
+      "label": "Sensorer",
+      "icon": "sensors",
+      "label_singular": "Sensor",
+      "folder": "src/content/sensorer",
+      "extension": "md",
+      "format": "frontmatter",
+      "create": true,
+      "i18n": true,
+      "identifier_field": "name",
+      "slug": "{{name | localize}}",
+      "summary": "{{name}}",
+      "fields": [
+        {
+          "name": "lang",
+          "label": "Språk",
+          "widget": "hidden",
+          "default": "{{locale}}",
+          "i18n": true
+        },
+        {
+          "name": "name",
+          "label": "Namn",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "type",
+          "label": "Typ",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "summary",
+          "label": "Sammanfattning",
+          "widget": "text",
+          "i18n": true,
+          "hint": "Två till tre meningar som svarar på besökarens fråga. Visas först på sidan och i sökresultat."
+        },
+        {
+          "name": "facts",
+          "label": "Faktaruta",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "label",
+              "label": "Egenskap",
+              "widget": "string",
+              "i18n": true
+            },
+            {
+              "name": "value",
+              "label": "Värde",
+              "widget": "string",
+              "i18n": true
+            }
+          ]
+        },
+        {
+          "name": "evaluation",
+          "label": "Utvärdering",
+          "widget": "object",
+          "i18n": true,
+          "fields": [
+            {
+              "name": "label",
+              "label": "Länktext",
+              "widget": "string",
+              "i18n": true
+            },
+            {
+              "name": "url",
+              "label": "Adress",
+              "widget": "string",
+              "i18n": "duplicate",
+              "pattern": [
+                "^https?://",
+                "Börja med https://"
+              ]
+            }
+          ],
+          "required": false
+        },
+        {
+          "name": "lendable",
+          "label": "Kan lånas",
+          "widget": "boolean",
+          "default": false,
+          "required": false,
+          "i18n": "duplicate"
+        },
+        {
+          "name": "image",
+          "label": "Bild",
+          "widget": "object",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "src",
+              "label": "Bildfil",
+              "widget": "image",
+              "i18n": "duplicate"
+            },
+            {
+              "name": "alt",
+              "label": "Alt-text",
+              "widget": "string",
+              "i18n": true,
+              "hint": "Beskriv vad bilden visar för den som inte ser den. Obligatorisk."
+            }
+          ]
+        },
+        {
+          "name": "body",
+          "label": "Brödtext",
+          "widget": "markdown",
+          "required": false,
+          "i18n": true
+        },
+        {
+          "name": "example",
+          "label": "Exempelinnehåll",
+          "widget": "boolean",
+          "default": false,
+          "required": false,
+          "i18n": "duplicate",
+          "hint": "Markerar innehållet som exempel. Ska bort före lansering."
+        }
+      ]
+    },
+    {
+      "divider": true
+    },
+    {
+      "name": "personer",
+      "label": "Personer",
+      "icon": "group",
+      "label_singular": "Person",
+      "folder": "src/content/personer",
+      "extension": "md",
+      "format": "frontmatter",
+      "create": true,
+      "i18n": true,
+      "identifier_field": "name",
+      "slug": "{{name | localize}}",
+      "summary": "{{name}}",
+      "fields": [
+        {
+          "name": "lang",
+          "label": "Språk",
+          "widget": "hidden",
+          "default": "{{locale}}",
+          "i18n": true
+        },
+        {
+          "name": "name",
+          "label": "Namn",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "role",
+          "label": "Roll",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "group",
+          "label": "Grupp",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Personal",
+              "value": "personal"
+            },
+            {
+              "label": "Styrgrupp",
+              "value": "styrgrupp"
+            },
+            {
+              "label": "Partner",
+              "value": "partner"
+            }
+          ],
+          "i18n": "duplicate"
+        },
+        {
+          "name": "specialty",
+          "label": "Specialitet",
+          "widget": "string",
+          "i18n": true,
+          "required": false
+        },
+        {
+          "name": "photo",
+          "label": "Foto",
+          "widget": "object",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "src",
+              "label": "Bildfil",
+              "widget": "image",
+              "i18n": "duplicate"
+            },
+            {
+              "name": "alt",
+              "label": "Alt-text",
+              "widget": "string",
+              "i18n": true,
+              "hint": "Beskriv vad bilden visar för den som inte ser den. Obligatorisk."
+            }
+          ]
+        },
+        {
+          "name": "email",
+          "label": "E-post",
+          "widget": "string",
+          "i18n": "duplicate",
+          "pattern": [
+            "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+            "Skriv en e-postadress"
+          ],
+          "required": false
+        },
+        {
+          "name": "organisation",
+          "label": "Organisation",
+          "widget": "string",
+          "i18n": true,
+          "required": false
+        },
+        {
+          "name": "projects",
+          "label": "Projekt",
+          "widget": "relation",
+          "collection": "projekt",
+          "value_field": "sv/{{slug}}",
+          "display_fields": [
+            "name"
+          ],
+          "search_fields": [
+            "name"
+          ],
+          "required": false,
+          "i18n": "duplicate",
+          "multiple": true
+        },
+        {
+          "name": "body",
+          "label": "Brödtext",
+          "widget": "markdown",
+          "required": false,
+          "i18n": true,
+          "hint": "Visas inte på webbplatsen just nu."
+        },
+        {
+          "name": "example",
+          "label": "Exempelinnehåll",
+          "widget": "boolean",
+          "default": false,
+          "required": false,
+          "i18n": "duplicate",
+          "hint": "Markerar innehållet som exempel. Ska bort före lansering."
+        }
+      ]
+    },
+    {
+      "name": "publikationer",
+      "label": "Publikationer",
+      "icon": "menu_book",
+      "label_singular": "Publikation",
+      "folder": "src/content/publikationer",
+      "extension": "yaml",
+      "format": "yaml",
+      "create": true,
+      "identifier_field": "title",
+      "slug": "{{title}}",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Titel",
+          "widget": "string"
+        },
+        {
+          "name": "year",
+          "label": "År",
+          "widget": "number",
+          "value_type": "int",
+          "min": 1990,
+          "max": 2100
+        },
+        {
+          "name": "type",
+          "label": "Typ",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Artikel",
+              "value": "artikel"
+            },
+            {
+              "label": "Rapport",
+              "value": "rapport"
+            },
+            {
+              "label": "Dataset",
+              "value": "dataset"
+            },
+            {
+              "label": "Programvara",
+              "value": "programvara"
+            },
+            {
+              "label": "Presentation",
+              "value": "presentation"
+            },
+            {
+              "label": "Annat",
+              "value": "annat"
+            }
+          ]
+        },
+        {
+          "name": "url",
+          "label": "Länk",
+          "widget": "string",
+          "pattern": [
+            "^https?://",
+            "Börja med https://"
+          ],
+          "hint": "Länk till Zenodo, GitHub eller annan källa."
+        },
+        {
+          "name": "authors",
+          "label": "Författare",
+          "widget": "list",
+          "required": false
+        },
+        {
+          "name": "project",
+          "label": "Relaterat projekt",
+          "widget": "relation",
+          "collection": "projekt",
+          "value_field": "sv/{{slug}}",
+          "display_fields": [
+            "name"
+          ],
+          "search_fields": [
+            "name"
+          ],
+          "required": false
+        },
+        {
+          "name": "summary",
+          "label": "Sammanfattning",
+          "widget": "text",
+          "required": false
+        },
+        {
+          "name": "example",
+          "label": "Exempelinnehåll",
+          "widget": "boolean",
+          "default": false,
+          "required": false,
+          "hint": "Markerar innehållet som exempel. Ska bort före lansering."
+        }
+      ]
+    }
+  ],
+  "singletons": [
+    {
+      "name": "listor",
+      "label": "Kategorier och taggar",
+      "icon": "sell",
+      "file": "src/content/installningar/listor.yaml",
+      "format": "yaml",
+      "fields": [
+        {
+          "name": "newsCategories",
+          "label": "Nyhetskategorier",
+          "widget": "list",
+          "min": 1,
+          "hint": "Varje nyhet har en kategori. Håll listan kort.",
+          "summary": "{{fields.sv}}",
+          "fields": [
+            {
+              "name": "sv",
+              "label": "Svenska",
+              "widget": "string"
+            },
+            {
+              "name": "en",
+              "label": "Engelska",
+              "widget": "string"
+            },
+            {
+              "name": "key",
+              "label": "Nyckel",
+              "widget": "string",
+              "pattern": [
+                "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "Små bokstäver a–z, siffror och bindestreck, till exempel optisk-matteknik"
+              ],
+              "hint": "Det som sparas i innehållet. Skriv nyckeln när du lägger till värdet och ändra den inte sedan, för då slutar innehåll som använder värdet att fungera. Namnen kan ändras fritt."
+            }
+          ]
+        },
+        {
+          "name": "newsTags",
+          "label": "Nyhetstaggar",
+          "widget": "list",
+          "min": 1,
+          "hint": "En nyhet kan ha flera taggar. Se efter om en liknande tagg redan finns innan du lägger till en ny.",
+          "summary": "{{fields.sv}}",
+          "fields": [
+            {
+              "name": "sv",
+              "label": "Svenska",
+              "widget": "string"
+            },
+            {
+              "name": "en",
+              "label": "Engelska",
+              "widget": "string"
+            },
+            {
+              "name": "key",
+              "label": "Nyckel",
+              "widget": "string",
+              "pattern": [
+                "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "Små bokstäver a–z, siffror och bindestreck, till exempel optisk-matteknik"
+              ],
+              "hint": "Det som sparas i innehållet. Skriv nyckeln när du lägger till värdet och ändra den inte sedan, för då slutar innehåll som använder värdet att fungera. Namnen kan ändras fritt."
+            }
+          ]
+        },
+        {
+          "name": "industries",
+          "label": "Bransch",
+          "widget": "list",
+          "min": 1,
+          "hint": "Bransch för case. Visas som filter i case-biblioteket.",
+          "summary": "{{fields.sv}}",
+          "fields": [
+            {
+              "name": "sv",
+              "label": "Svenska",
+              "widget": "string"
+            },
+            {
+              "name": "en",
+              "label": "Engelska",
+              "widget": "string"
+            },
+            {
+              "name": "key",
+              "label": "Nyckel",
+              "widget": "string",
+              "pattern": [
+                "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "Små bokstäver a–z, siffror och bindestreck, till exempel optisk-matteknik"
+              ],
+              "hint": "Det som sparas i innehållet. Skriv nyckeln när du lägger till värdet och ändra den inte sedan, för då slutar innehåll som använder värdet att fungera. Namnen kan ändras fritt."
+            }
+          ]
+        },
+        {
+          "name": "technologies",
+          "label": "Teknik",
+          "widget": "list",
+          "min": 1,
+          "hint": "Teknik för case. Visas som filter i case-biblioteket.",
+          "summary": "{{fields.sv}}",
+          "fields": [
+            {
+              "name": "sv",
+              "label": "Svenska",
+              "widget": "string"
+            },
+            {
+              "name": "en",
+              "label": "Engelska",
+              "widget": "string"
+            },
+            {
+              "name": "key",
+              "label": "Nyckel",
+              "widget": "string",
+              "pattern": [
+                "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "Små bokstäver a–z, siffror och bindestreck, till exempel optisk-matteknik"
+              ],
+              "hint": "Det som sparas i innehållet. Skriv nyckeln när du lägger till värdet och ändra den inte sedan, för då slutar innehåll som använder värdet att fungera. Namnen kan ändras fritt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "divider": true
+    },
+    {
+      "name": "startsida",
+      "label": "Startsida",
+      "icon": "home",
+      "file": "src/content/installningar/startsida.yaml",
+      "format": "yaml",
+      "fields": [
+        {
+          "name": "hero",
+          "label": "Toppens rad",
+          "widget": "object",
+          "hint": "En rad om vad Adopticum gör. Den är sidans huvudrubrik och visas i sökresultat.",
+          "fields": [
+            {
+              "name": "sv",
+              "label": "Svenska",
+              "widget": "text"
+            },
+            {
+              "name": "en",
+              "label": "Engelska",
+              "widget": "text"
+            }
+          ]
+        },
+        {
+          "name": "button",
+          "label": "Knapp i toppen",
+          "widget": "object",
+          "typeKey": "type",
+          "types": [
+            {
+              "name": "avsnitt",
+              "label": "Avsnitt",
+              "summary": "{{fields.label.sv}}",
+              "hint": "En listsida, till exempel alla case eller alla nyheter.",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Knapptext",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "section",
+                  "label": "Avsnitt",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "Lösningar",
+                      "value": "tjanster"
+                    },
+                    {
+                      "label": "Case",
+                      "value": "case"
+                    },
+                    {
+                      "label": "Projekt",
+                      "value": "projekt"
+                    },
+                    {
+                      "label": "Sensorer",
+                      "value": "sensorer"
+                    },
+                    {
+                      "label": "Personer",
+                      "value": "personer"
+                    },
+                    {
+                      "label": "Nyheter",
+                      "value": "nyheter"
+                    },
+                    {
+                      "label": "Publikationer",
+                      "value": "publikationer"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "sida",
+              "label": "Sida",
+              "summary": "{{fields.label.sv}}",
+              "hint": "En sida under Sidor. Den måste finnas på både svenska och engelska.",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Knapptext",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "page",
+                  "label": "Sida",
+                  "widget": "relation",
+                  "collection": "sidor",
+                  "value_field": "sv/{{slug}}",
+                  "display_fields": [
+                    "title"
+                  ],
+                  "search_fields": [
+                    "title"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "extern",
+              "label": "Extern länk",
+              "summary": "{{fields.label.sv}}",
+              "hint": "En adress på en annan webbplats.",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Knapptext",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "url",
+                  "label": "Adress",
+                  "widget": "string",
+                  "pattern": [
+                    "^https://",
+                    "Börja med https://"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sections",
+          "label": "Avsnitt",
+          "widget": "list",
+          "typeKey": "type",
+          "required": false,
+          "hint": "Dra avsnitten för att ändra ordning. Varje sorts avsnitt får finnas en gång.",
+          "summary": "{{fields.heading.sv}}",
+          "types": [
+            {
+              "name": "ingangar",
+              "label": "Ingångar",
+              "summary": "Ingångar",
+              "hint": "En till 4 ingångar för olika besökare, med rubrik, text och länk.",
+              "fields": [
+                {
+                  "name": "visible",
+                  "label": "Visa avsnittet",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false,
+                  "hint": "Stäng av för att dölja avsnittet utan att ta bort texterna."
+                },
+                {
+                  "name": "heading",
+                  "label": "Rubrik (läses bara av skärmläsare)",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "entries",
+                  "label": "Ingångar",
+                  "widget": "list",
+                  "min": 1,
+                  "max": 4,
+                  "summary": "{{fields.title.sv}}",
+                  "fields": [
+                    {
+                      "name": "title",
+                      "label": "Rubrik",
+                      "widget": "object",
+                      "fields": [
+                        {
+                          "name": "sv",
+                          "label": "Svenska",
+                          "widget": "string"
+                        },
+                        {
+                          "name": "en",
+                          "label": "Engelska",
+                          "widget": "string"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "text",
+                      "label": "Text",
+                      "widget": "object",
+                      "fields": [
+                        {
+                          "name": "sv",
+                          "label": "Svenska",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "en",
+                          "label": "Engelska",
+                          "widget": "text"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "link",
+                      "label": "Länk",
+                      "widget": "object",
+                      "typeKey": "type",
+                      "types": [
+                        {
+                          "name": "avsnitt",
+                          "label": "Avsnitt",
+                          "summary": "{{fields.label.sv}}",
+                          "hint": "En listsida, till exempel alla case eller alla nyheter.",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Länktext",
+                              "widget": "object",
+                              "fields": [
+                                {
+                                  "name": "sv",
+                                  "label": "Svenska",
+                                  "widget": "string"
+                                },
+                                {
+                                  "name": "en",
+                                  "label": "Engelska",
+                                  "widget": "string"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "section",
+                              "label": "Avsnitt",
+                              "widget": "select",
+                              "options": [
+                                {
+                                  "label": "Lösningar",
+                                  "value": "tjanster"
+                                },
+                                {
+                                  "label": "Case",
+                                  "value": "case"
+                                },
+                                {
+                                  "label": "Projekt",
+                                  "value": "projekt"
+                                },
+                                {
+                                  "label": "Sensorer",
+                                  "value": "sensorer"
+                                },
+                                {
+                                  "label": "Personer",
+                                  "value": "personer"
+                                },
+                                {
+                                  "label": "Nyheter",
+                                  "value": "nyheter"
+                                },
+                                {
+                                  "label": "Publikationer",
+                                  "value": "publikationer"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "sida",
+                          "label": "Sida",
+                          "summary": "{{fields.label.sv}}",
+                          "hint": "En sida under Sidor. Den måste finnas på både svenska och engelska.",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Länktext",
+                              "widget": "object",
+                              "fields": [
+                                {
+                                  "name": "sv",
+                                  "label": "Svenska",
+                                  "widget": "string"
+                                },
+                                {
+                                  "name": "en",
+                                  "label": "Engelska",
+                                  "widget": "string"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "page",
+                              "label": "Sida",
+                              "widget": "relation",
+                              "collection": "sidor",
+                              "value_field": "sv/{{slug}}",
+                              "display_fields": [
+                                "title"
+                              ],
+                              "search_fields": [
+                                "title"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "extern",
+                          "label": "Extern länk",
+                          "summary": "{{fields.label.sv}}",
+                          "hint": "En adress på en annan webbplats.",
+                          "fields": [
+                            {
+                              "name": "label",
+                              "label": "Länktext",
+                              "widget": "object",
+                              "fields": [
+                                {
+                                  "name": "sv",
+                                  "label": "Svenska",
+                                  "widget": "string"
+                                },
+                                {
+                                  "name": "en",
+                                  "label": "Engelska",
+                                  "widget": "string"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "url",
+                              "label": "Adress",
+                              "widget": "string",
+                              "pattern": [
+                                "^https://",
+                                "Börja med https://"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "case",
+              "label": "Utvalda case",
+              "summary": "Utvalda case",
+              "fields": [
+                {
+                  "name": "visible",
+                  "label": "Visa avsnittet",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false,
+                  "hint": "Stäng av för att dölja avsnittet utan att ta bort texterna."
+                },
+                {
+                  "name": "heading",
+                  "label": "Rubrik",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "allLink",
+                  "label": "Länktext till alla case",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "cases",
+                  "label": "Case",
+                  "widget": "relation",
+                  "collection": "case",
+                  "value_field": "sv/{{slug}}",
+                  "display_fields": [
+                    "title"
+                  ],
+                  "search_fields": [
+                    "title"
+                  ],
+                  "multiple": true,
+                  "min": 1,
+                  "max": 3,
+                  "hint": "Välj ett till 3 case, i den ordning de ska visas. Ett case som saknar engelsk version visas bara på den svenska startsidan."
+                }
+              ]
+            },
+            {
+              "name": "nyheter",
+              "label": "Senaste nytt",
+              "summary": "Senaste nytt",
+              "fields": [
+                {
+                  "name": "visible",
+                  "label": "Visa avsnittet",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false,
+                  "hint": "Stäng av för att dölja avsnittet utan att ta bort texterna."
+                },
+                {
+                  "name": "heading",
+                  "label": "Rubrik",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "allLink",
+                  "label": "Länktext till alla nyheter",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "count",
+                  "label": "Antal nyheter",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 1,
+                  "max": 6,
+                  "default": 3,
+                  "hint": "De senaste nyheterna på sidans språk, ett till 6."
+                }
+              ]
+            },
+            {
+              "name": "kontakt",
+              "label": "Kontaktväg",
+              "summary": "Kontaktväg",
+              "fields": [
+                {
+                  "name": "visible",
+                  "label": "Visa avsnittet",
+                  "widget": "boolean",
+                  "default": true,
+                  "required": false,
+                  "hint": "Stäng av för att dölja avsnittet utan att ta bort texterna."
+                },
+                {
+                  "name": "heading",
+                  "label": "Rubrik",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "text",
+                  "label": "Text",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "text"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "text"
+                    }
+                  ]
+                },
+                {
+                  "name": "button",
+                  "label": "Knapp",
+                  "widget": "object",
+                  "typeKey": "type",
+                  "types": [
+                    {
+                      "name": "avsnitt",
+                      "label": "Avsnitt",
+                      "summary": "{{fields.label.sv}}",
+                      "hint": "En listsida, till exempel alla case eller alla nyheter.",
+                      "fields": [
+                        {
+                          "name": "label",
+                          "label": "Knapptext",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "sv",
+                              "label": "Svenska",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "en",
+                              "label": "Engelska",
+                              "widget": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "section",
+                          "label": "Avsnitt",
+                          "widget": "select",
+                          "options": [
+                            {
+                              "label": "Lösningar",
+                              "value": "tjanster"
+                            },
+                            {
+                              "label": "Case",
+                              "value": "case"
+                            },
+                            {
+                              "label": "Projekt",
+                              "value": "projekt"
+                            },
+                            {
+                              "label": "Sensorer",
+                              "value": "sensorer"
+                            },
+                            {
+                              "label": "Personer",
+                              "value": "personer"
+                            },
+                            {
+                              "label": "Nyheter",
+                              "value": "nyheter"
+                            },
+                            {
+                              "label": "Publikationer",
+                              "value": "publikationer"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "sida",
+                      "label": "Sida",
+                      "summary": "{{fields.label.sv}}",
+                      "hint": "En sida under Sidor. Den måste finnas på både svenska och engelska.",
+                      "fields": [
+                        {
+                          "name": "label",
+                          "label": "Knapptext",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "sv",
+                              "label": "Svenska",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "en",
+                              "label": "Engelska",
+                              "widget": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "page",
+                          "label": "Sida",
+                          "widget": "relation",
+                          "collection": "sidor",
+                          "value_field": "sv/{{slug}}",
+                          "display_fields": [
+                            "title"
+                          ],
+                          "search_fields": [
+                            "title"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "extern",
+                      "label": "Extern länk",
+                      "summary": "{{fields.label.sv}}",
+                      "hint": "En adress på en annan webbplats.",
+                      "fields": [
+                        {
+                          "name": "label",
+                          "label": "Knapptext",
+                          "widget": "object",
+                          "fields": [
+                            {
+                              "name": "sv",
+                              "label": "Svenska",
+                              "widget": "string"
+                            },
+                            {
+                              "name": "en",
+                              "label": "Engelska",
+                              "widget": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "url",
+                          "label": "Adress",
+                          "widget": "string",
+                          "pattern": [
+                            "^https://",
+                            "Börja med https://"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "meny",
+      "label": "Huvudmeny",
+      "icon": "menu",
+      "file": "src/content/installningar/meny.yaml",
+      "format": "yaml",
+      "fields": [
+        {
+          "name": "items",
+          "label": "Menypunkter",
+          "widget": "list",
+          "typeKey": "type",
+          "summary": "{{fields.label.sv}}",
+          "types": [
+            {
+              "name": "avsnitt",
+              "label": "Avsnitt",
+              "summary": "{{fields.label.sv}}",
+              "hint": "En listsida, till exempel alla case eller alla nyheter.",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Text i menyn",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "section",
+                  "label": "Avsnitt",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "Lösningar",
+                      "value": "tjanster"
+                    },
+                    {
+                      "label": "Case",
+                      "value": "case"
+                    },
+                    {
+                      "label": "Projekt",
+                      "value": "projekt"
+                    },
+                    {
+                      "label": "Sensorer",
+                      "value": "sensorer"
+                    },
+                    {
+                      "label": "Personer",
+                      "value": "personer"
+                    },
+                    {
+                      "label": "Nyheter",
+                      "value": "nyheter"
+                    },
+                    {
+                      "label": "Publikationer",
+                      "value": "publikationer"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "sida",
+              "label": "Sida",
+              "summary": "{{fields.label.sv}}",
+              "hint": "En sida under Sidor. Den måste finnas på både svenska och engelska.",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Text i menyn",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "page",
+                  "label": "Sida",
+                  "widget": "relation",
+                  "collection": "sidor",
+                  "value_field": "sv/{{slug}}",
+                  "display_fields": [
+                    "title"
+                  ],
+                  "search_fields": [
+                    "title"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "extern",
+              "label": "Extern länk",
+              "summary": "{{fields.label.sv}}",
+              "hint": "En adress på en annan webbplats.",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Text i menyn",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "url",
+                  "label": "Adress",
+                  "widget": "string",
+                  "pattern": [
+                    "^https://",
+                    "Börja med https://"
+                  ]
+                }
+              ]
+            }
+          ],
+          "min": 1,
+          "max": 8,
+          "hint": "Dra punkterna för att ändra ordning. Högst 8 punkter. På små skärmar fälls menyn ihop bakom en menyknapp."
+        }
+      ]
+    },
+    {
+      "name": "sidfot",
+      "label": "Sidfot",
+      "icon": "web_asset",
+      "file": "src/content/installningar/sidfot.yaml",
+      "format": "yaml",
+      "fields": [
+        {
+          "name": "address",
+          "label": "Adress",
+          "widget": "object",
+          "hint": "Varje rad blir en egen rad i sidfoten.",
+          "fields": [
+            {
+              "name": "sv",
+              "label": "Svenska",
+              "widget": "text"
+            },
+            {
+              "name": "en",
+              "label": "Engelska",
+              "widget": "text"
+            }
+          ]
+        },
+        {
+          "name": "contactText",
+          "label": "Kontaktrad",
+          "widget": "object",
+          "required": false,
+          "hint": "Valfri rad under adressen, till exempel telefon eller öppettider.",
+          "fields": [
+            {
+              "name": "sv",
+              "label": "Svenska",
+              "widget": "text"
+            },
+            {
+              "name": "en",
+              "label": "Engelska",
+              "widget": "text"
+            }
+          ]
+        },
+        {
+          "name": "links",
+          "label": "Länkar",
+          "widget": "list",
+          "typeKey": "type",
+          "summary": "{{fields.label.sv}}",
+          "types": [
+            {
+              "name": "avsnitt",
+              "label": "Avsnitt",
+              "summary": "{{fields.label.sv}}",
+              "hint": "En listsida, till exempel alla case eller alla nyheter.",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Text i menyn",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "section",
+                  "label": "Avsnitt",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "Lösningar",
+                      "value": "tjanster"
+                    },
+                    {
+                      "label": "Case",
+                      "value": "case"
+                    },
+                    {
+                      "label": "Projekt",
+                      "value": "projekt"
+                    },
+                    {
+                      "label": "Sensorer",
+                      "value": "sensorer"
+                    },
+                    {
+                      "label": "Personer",
+                      "value": "personer"
+                    },
+                    {
+                      "label": "Nyheter",
+                      "value": "nyheter"
+                    },
+                    {
+                      "label": "Publikationer",
+                      "value": "publikationer"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "sida",
+              "label": "Sida",
+              "summary": "{{fields.label.sv}}",
+              "hint": "En sida under Sidor. Den måste finnas på både svenska och engelska.",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Text i menyn",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "page",
+                  "label": "Sida",
+                  "widget": "relation",
+                  "collection": "sidor",
+                  "value_field": "sv/{{slug}}",
+                  "display_fields": [
+                    "title"
+                  ],
+                  "search_fields": [
+                    "title"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "extern",
+              "label": "Extern länk",
+              "summary": "{{fields.label.sv}}",
+              "hint": "En adress på en annan webbplats.",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Text i menyn",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "name": "sv",
+                      "label": "Svenska",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "en",
+                      "label": "Engelska",
+                      "widget": "string"
+                    }
+                  ]
+                },
+                {
+                  "name": "url",
+                  "label": "Adress",
+                  "widget": "string",
+                  "pattern": [
+                    "^https://",
+                    "Börja med https://"
+                  ]
+                }
+              ]
+            }
+          ],
+          "required": false,
+          "hint": "Länkar i sidfoten. Dra för att ändra ordning."
+        }
+      ]
+    },
+    {
+      "divider": true
+    },
+    {
+      "name": "texter",
+      "label": "Texter",
+      "icon": "notes",
+      "file": "src/content/installningar/texter.yaml",
+      "format": "yaml",
+      "fields": [
+        {
+          "name": "formSent",
+          "label": "Tacksidan efter formuläret",
+          "widget": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Rubrik",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "sv",
+                  "label": "Svenska",
+                  "widget": "string"
+                },
+                {
+                  "name": "en",
+                  "label": "Engelska",
+                  "widget": "string"
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "label": "Text",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "sv",
+                  "label": "Svenska",
+                  "widget": "text"
+                },
+                {
+                  "name": "en",
+                  "label": "Engelska",
+                  "widget": "text"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "formError",
+          "label": "Felsidan efter formuläret",
+          "widget": "object",
+          "hint": "Visas om meddelandet inte gick att skicka. Under texten finns en knapp till kontaktsidan.",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Rubrik",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "sv",
+                  "label": "Svenska",
+                  "widget": "string"
+                },
+                {
+                  "name": "en",
+                  "label": "Engelska",
+                  "widget": "string"
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "label": "Text",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "sv",
+                  "label": "Svenska",
+                  "widget": "text"
+                },
+                {
+                  "name": "en",
+                  "label": "Engelska",
+                  "widget": "text"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "notFound",
+          "label": "Sidan finns inte (404)",
+          "widget": "object",
+          "hint": "Visas när en adress inte finns. Sidan är på svenska med engelskan under.",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Rubrik",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "sv",
+                  "label": "Svenska",
+                  "widget": "string"
+                },
+                {
+                  "name": "en",
+                  "label": "Engelska",
+                  "widget": "string"
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "label": "Text",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "sv",
+                  "label": "Svenska",
+                  "widget": "text"
+                },
+                {
+                  "name": "en",
+                  "label": "Engelska",
+                  "widget": "text"
+                }
+              ]
+            },
+            {
+              "name": "link",
+              "label": "Länktext till startsidan",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "sv",
+                  "label": "Svenska",
+                  "widget": "string"
+                },
+                {
+                  "name": "en",
+                  "label": "Engelska",
+                  "widget": "string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "privacy",
+          "label": "Integritetstext vid formulären",
+          "widget": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Rubrik",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "sv",
+                  "label": "Svenska",
+                  "widget": "string"
+                },
+                {
+                  "name": "en",
+                  "label": "Engelska",
+                  "widget": "string"
+                }
+              ]
+            },
+            {
+              "name": "text",
+              "label": "Text",
+              "widget": "object",
+              "hint": "Skilj stycken åt med en tom rad.",
+              "fields": [
+                {
+                  "name": "sv",
+                  "label": "Svenska",
+                  "widget": "text"
+                },
+                {
+                  "name": "en",
+                  "label": "Engelska",
+                  "widget": "text"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "webbplats",
+      "label": "Webbplats",
+      "icon": "settings",
+      "file": "src/content/installningar/webbplats.yaml",
+      "format": "yaml",
+      "fields": [
+        {
+          "name": "description",
+          "label": "Standardbeskrivning",
+          "widget": "object",
+          "hint": "Används i sökresultat och vid delning för sidor som saknar egen sammanfattning, till exempel listsidorna.",
+          "fields": [
+            {
+              "name": "sv",
+              "label": "Svenska",
+              "widget": "text"
+            },
+            {
+              "name": "en",
+              "label": "Engelska",
+              "widget": "text"
+            }
+          ]
+        },
+        {
+          "name": "shareImage",
+          "label": "Delningsbild",
+          "widget": "object",
+          "hint": "Visas när en sida delas i sociala medier och chattar, om sidan inte har en egen bild. Helst 1200 × 630 pixlar.",
+          "fields": [
+            {
+              "name": "src",
+              "label": "Bildfil",
+              "widget": "image"
+            },
+            {
+              "name": "alt",
+              "label": "Alt-text",
+              "widget": "object",
+              "hint": "Beskriv vad bilden visar. Obligatorisk.",
+              "fields": [
+                {
+                  "name": "sv",
+                  "label": "Svenska",
+                  "widget": "string"
+                },
+                {
+                  "name": "en",
+                  "label": "Engelska",
+                  "widget": "string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "organisation",
+          "label": "Organisationen",
+          "widget": "object",
+          "hint": "Uppgifterna läses av sökmotorer (strukturerad data). Lämna ett fält tomt om uppgiften inte ska visas.",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Namn",
+              "widget": "string"
+            },
+            {
+              "name": "email",
+              "label": "E-post",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "telephone",
+              "label": "Telefon",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "streetAddress",
+              "label": "Gatuadress",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "postalCode",
+              "label": "Postnummer",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "city",
+              "label": "Ort",
+              "widget": "string",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "social",
+          "label": "Sociala medier",
+          "widget": "list",
+          "required": false,
+          "summary": "{{fields.label}}",
+          "hint": "Visas i sidfoten och läses av sökmotorer.",
+          "fields": [
+            {
+              "name": "label",
+              "label": "Namn",
+              "widget": "string",
+              "hint": "Till exempel LinkedIn."
+            },
+            {
+              "name": "url",
+              "label": "Adress",
+              "widget": "string",
+              "pattern": [
+                "^https://",
+                "Börja med https://"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
